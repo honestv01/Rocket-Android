@@ -1,5 +1,7 @@
 package chat.rocket.android.fragment.server_config;
 
+import android.view.View;
+import android.widget.TextView;
 import chat.rocket.android.R;
 
 /**
@@ -11,6 +13,7 @@ public class ConnectingToHostFragment extends AbstractServerConfigFragment {
   }
 
   @Override protected void onSetupView() {
-
+    TextView caption = (TextView) rootView.findViewById(R.id.txt_caption);
+    caption.setVisibility(View.GONE);
   }
 }
