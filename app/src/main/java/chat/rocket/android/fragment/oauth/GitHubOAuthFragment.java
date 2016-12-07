@@ -152,7 +152,7 @@ public class GitHubOAuthFragment extends AbstractWebViewFragment {
 
   private void handleOAuthCallback(final String credentialToken, final String credentialSecret) {
     new MethodCallHelper(getContext(), serverConfigId)
-        .loginWithGitHub(credentialToken, credentialSecret)
+        .loginWithOAuth(credentialToken, credentialSecret)
         .continueWith(new LogcatIfError());
   }
 
