@@ -19,7 +19,7 @@ public class RealmUserRepository extends RealmRepository implements UserReposito
   }
 
   @Override
-  public Observable<User> getCurrentUser() {
+  public Observable<User> getCurrent() {
     return Observable.defer(() -> {
       final Realm realm = RealmStore.getRealm(hostname);
       final Looper looper = Looper.myLooper();
