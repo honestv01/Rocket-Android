@@ -1,6 +1,7 @@
 package chat.rocket.android.authentication.presentation
 
 import chat.rocket.android.authentication.infraestructure.AuthTokenRepository
+import chat.rocket.common.RocketChatAuthException
 import chat.rocket.common.RocketChatException
 import chat.rocket.common.util.PlatformLogger
 import chat.rocket.core.RocketChatClient
@@ -39,6 +40,12 @@ class LoginPresenter @Inject constructor(private val view: LoginView,
                 navigator.toChatList()
             } catch (ex: RocketChatException) {
                 view.hideProgress()
+                when(ex) {
+                    is RocketChatAuthException ->
+                        if (ex.error?.contentEquals("totp-required") == true) {
+                            navigator.toTwoFA(navigator.currentServer!!, username, password)
+                        }
+                }
                 view.onLoginError(ex.message)
             }
         }
