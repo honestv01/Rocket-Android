@@ -1,10 +1,9 @@
 package chat.rocket.android.authentication.presentation
 
+import chat.rocket.android.authentication.infraestructure.AuthTokenRepository
 import chat.rocket.common.RocketChatException
-import chat.rocket.common.model.Token
 import chat.rocket.common.util.PlatformLogger
 import chat.rocket.core.RocketChatClient
-import chat.rocket.core.TokenRepository
 import chat.rocket.core.internal.rest.login
 import kotlinx.coroutines.experimental.Job
 import kotlinx.coroutines.experimental.android.UI
@@ -16,17 +15,17 @@ import javax.inject.Inject
 class LoginPresenter @Inject constructor(private val view: LoginView,
                                          private val navigator: AuthenticationNavigator,
                                          private val okHttpClient: OkHttpClient,
-                                         private val logger: PlatformLogger) {
+                                         private val logger: PlatformLogger,
+                                         private val repository: AuthTokenRepository) {
 
     var job: Job? = null
     val client: RocketChatClient = RocketChatClient.create {
         httpClient = okHttpClient
         restUrl = HttpUrl.parse(navigator.currentServer)!!
         websocketUrl = navigator.currentServer!!
-        tokenRepository = SimpleTokenProvider()
+        tokenRepository = repository
         platformLogger = logger
     }
-
 
     fun authenticate(username: String, password: String) {
         // TODO - validate input
@@ -37,7 +36,7 @@ class LoginPresenter @Inject constructor(private val view: LoginView,
                 val token = client.login(username, password)
 
                 view.hideProgress()
-                navigator.toChatRoom()
+                navigator.toChatList()
             } catch (ex: RocketChatException) {
                 view.hideProgress()
                 view.onLoginError(ex.message)
@@ -53,17 +52,6 @@ class LoginPresenter @Inject constructor(private val view: LoginView,
     }
 
     fun signup() {
-        navigator.toSignUp()
-    }
-}
-
-class SimpleTokenProvider : TokenRepository {
-    var savedToken: Token? = null
-    override fun get(): Token? {
-        return savedToken
-    }
-
-    override fun save(token: Token) {
-        savedToken = token
+        navigator.toSignUp(navigator.currentServer!!)
     }
 }
