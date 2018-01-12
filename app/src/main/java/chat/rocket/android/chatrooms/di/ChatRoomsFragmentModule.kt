@@ -27,9 +27,4 @@ class ChatRoomsFragmentModule {
     fun provideCancelStrategy(owner: LifecycleOwner, jobs: Job): CancelStrategy {
         return CancelStrategy(owner, jobs)
     }
-
-    @Provides
-    fun provideJob(): Job {
-        return Job()
-    }
 }
