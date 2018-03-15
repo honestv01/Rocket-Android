@@ -18,8 +18,4 @@ class CreateNewChannelModule {
     fun provideCancelStrategy(owner: LifecycleOwner, jobs: Job): CancelStrategy {
         return CancelStrategy(owner, jobs)
     }
-
-
-
-
 }
